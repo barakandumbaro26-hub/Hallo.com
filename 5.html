@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>App Yangu</title>
+    <style>
+        .container { padding: 20px; text-align: center; }
+        button { padding: 10px; margin: 5px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="kichwa">App Yangu</h1>
+        
+        <button onclick="badilishaKichwa()">Badilisha Kichwa</button>
+        <button onclick="ongezaIdadi()">Ongeza: <span id="idadi">0</span></button>
+        <button onclick="fichaOnyesha()" id="kitufeFicha">Ficha</button>
+        
+        <div id="sehemuYaSiri" class="hidden">
+            <p>Hii ni sehemu ya siri!</p>
+            <input type="text" id="jina" placeholder="Andika jina">
+            <button onclick="pokeaJina()">Wasilisha</button>
+        </div>
+    </div>
+
+    <script>
+        let idadi = 0;
+        
+        function badilishaKichwa() {
+            document.getElementById("kichwa").innerHTML = "App Imebadilishwa!";
+        }
+        
+        function ongezaIdadi() {
+            idadi++;
+            document.getElementById("idadi").innerHTML = idadi;
+        }
+        
+        function fichaOnyesha() {
+            let sehemu = document.getElementById("sehemuYaSiri");
+            let kitufe = document.getElementById("kitufeFicha");
+            
+            if (sehemu.classList.contains("hidden")) {
+                sehemu.classList.remove("hidden");
+                kitufe.innerHTML = "Ficha";
+            } else {
+                sehemu.classList.add("hidden");
+                kitufe.innerHTML = "Onyesha";
+            }
+        }
+        
+        function pokeaJina() {
+            let jina = document.getElementById("jina").value;
+            alert("Asante " + jina + "! Data yako imepokelewa.");
+        }
+    </script>
+</body>
+</html>
